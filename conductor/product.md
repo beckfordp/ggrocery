@@ -22,7 +22,7 @@ service repo.
 
 ## Services
 Decided as the stories start, under gGrocery's
-[reuse rule](../README.md#reuse-is-harvested).
+[reuse rule](../README.md#reuse-not-copies).
 
 ## Goals
 - Show gluon as a substrate: gGrocery built from its services, tools, libraries and ways

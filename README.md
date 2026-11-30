@@ -39,24 +39,22 @@ gGrocery builds on what gluon already has rather than starting again:
   the contract harness (`tests/contract`) and the Playwright acceptance suite
   (`tests/acceptance`), the sandbox's export and save.
 
-## Reuse is harvested
-1. **As is** where a gluon service fits: gGrocery runs its own instance of it.
-2. **Copied** where it needs changes: gGrocery copies the service into `services/` with a
-   `gg-` prefix (`gg-inventory-service-rs`) and changes its own copy.
-3. **Folded back** where a change is generic: gGrocery raises a change request in that
-   service's gluon backlog (`services/<service>-rs/conductor/tracks.md`, `## Backlog`,
-   "CR from ggrocery: …"), to be taken into the gluon service later.
-
-Using as is and copying pull against each other: a copy is quick and free to change but
-drifts from gluon; as is keeps one service but constrains gGrocery. Where the line falls
-is open, to be settled here.
+## Reuse, not copies
+1. **As they are** where a gluon service fits: gGrocery runs its own instance of it.
+2. **Changed in gluon** where it doesn't: gGrocery raises a change request in that service's
+   gluon backlog (`services/<service>-rs/conductor/tracks.md`, `## Backlog`,
+   "CR from ggrocery: …"). The service gains a generic interface beside the one it has, so
+   what already uses it keeps working. gGrocery never copies a gluon service.
+3. **gGrocery's own services** only for what's gGrocery's alone and gluon has nothing like, under
+   `services/` with a `gg-` prefix. A service any application could use is proposed to
+   gluon instead, as a change request.
 
 ## Layout
 ```
 ggrocery/
 ├── conductor/      product, tech stack, workflow, tracks
 ├── docs/           primer, personas, story map, user stories, open questions, ADRs
-├── services/       gGrocery's services, own and gg- copies, each its own repo (gitignored here)
+├── services/       gGrocery's own services, each its own repo (gitignored here)
 └── frontends/      gGrocery's frontends, each its own repo (gitignored here)
 ```
 
